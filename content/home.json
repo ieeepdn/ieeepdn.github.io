@@ -7,7 +7,7 @@
     "background": "Animated signal field"
   },
   "announcement": {
-    "active": true,
+    "active": false,
     "text": "Celebrating 25 years of IEEE at Peradeniya · 2001 – 2026",
     "url": "/about"
   },

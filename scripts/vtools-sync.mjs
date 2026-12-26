@@ -284,8 +284,10 @@ try {
       result.warnings.push(`Event ${id}: ${err.message}`)
     }
     if (!ev || ev.cancelled) return
-    const chapter = matchChapter(ev, units, settings.vtoolsHostMatch) ?? foundUnder.get(id)
     const prev = byVtoolsId.get(id)
+    // a chapter chosen in Pages CMS is kept, until the event's host changes in vTools
+    const sameHost = prev?.doc.chapter && (prev.doc.hostName ?? '') === (ev.host?.name ?? '')
+    const chapter = sameHost ? prev.doc.chapter : matchChapter(ev, units, settings.vtoolsHostMatch) ?? foundUnder.get(id)
     const vtoolsOwned = {
       title: ev.title,
       start: local(ev.start),

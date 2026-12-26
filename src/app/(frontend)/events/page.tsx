@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default async function EventsPage() {
   const [upcoming, past, chapters, settings] = await Promise.all([
     getEvents({ when: 'upcoming', limit: 100 }),
-    getEvents({ when: 'past', limit: 200 }),
+    getEvents({ when: 'past', limit: Infinity }),
     getChapters(),
     getSettings(),
   ])

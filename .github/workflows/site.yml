@@ -61,10 +61,16 @@ jobs:
         run: |
           git config user.name "vtools-sync[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # vtools-state.json changes on every run (time of last sync) — only commit when events or photos changed
+          # vtools-state.json changes on every run (time of last sync) — only commit when events or photos changed…
           if [ -n "$(git status --porcelain -- content public ':!content/vtools-state.json')" ]; then
             git add content public
             git commit -m "Automatic: vTools sync and photo resizing — $(node -p "require('./content/vtools-state.json').lastResult.slice(0, 100)")"
+            git pull --rebase --autostash origin main && git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $(( 30 * 86400 )) ]; then
+            # …or when nothing was committed for 30 days: GitHub switches scheduled workflows off after 60 quiet days
+            git add content/vtools-state.json
+            git commit -m "Automatic: monthly check-in, so GitHub keeps the daily sync switched on"
             git pull --rebase --autostash origin main && git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else

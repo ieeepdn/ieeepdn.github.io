@@ -120,6 +120,10 @@ The buttons run a small GitHub Actions job (*Pages CMS buttons*), save the chang
   rules, in order: host or co-host SPOID → host name + chapter keywords → hosts named "…Peradeniy…" go to the branch.
 - vTools owns the title, dates, description, venue and links (edit them in vTools). Webmasters own the cover,
   photos, category, *Hidden* and *Featured*.
+- Filed under the wrong chapter? Change **Chapter** on the event in Pages CMS. The sync keeps your choice unless the
+  event's host changes in vTools.
+- GitHub switches scheduled workflows off after 60 days without a commit, so the sync commits a check-in after 30 quiet
+  days. If it is ever off: **Actions → Build & deploy → Enable workflow**.
 - The result of the last sync is in `content/vtools-state.json` and in the workflow log.
 
 Run it yourself: `npm run vtools:sync` (add `-- --full` for the whole history).

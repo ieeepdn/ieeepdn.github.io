@@ -2777,7 +2777,7 @@ content:
       type: string
     - name: chapter
       label: Chapter
-      description: Filled in with your chapter automatically. Only branch webmasters can change it.
+      description: Choose your own chapter. It decides which chapter page this appears on.
       required: true
       type: reference
       options:
@@ -2950,7 +2950,7 @@ content:
       type: string
     - name: chapter
       label: Chapter
-      description: Filled in with your chapter automatically. Only branch webmasters can change it.
+      description: Choose your own chapter. It decides which chapter page this appears on.
       required: true
       type: reference
       options:
@@ -3184,7 +3184,7 @@ content:
       type: string
     - name: chapter
       label: Chapter
-      description: Filled in with your chapter automatically. Only branch webmasters can change it.
+      description: Choose your own chapter. It decides which chapter page this appears on.
       required: true
       type: reference
       options:
@@ -3437,7 +3437,7 @@ content:
       type: string
     - name: chapter
       label: Chapter
-      description: Filled in with your chapter automatically. Only branch webmasters can change it.
+      description: Choose your own chapter. It decides which chapter page this appears on.
       required: true
       type: reference
       options:
@@ -3566,7 +3566,7 @@ content:
       type: string
     - name: chapter
       label: Chapter
-      description: Filled in with your chapter automatically. Only branch webmasters can change it.
+      description: Choose your own chapter. It decides which chapter page this appears on.
       required: true
       type: reference
       options:
@@ -3726,7 +3726,7 @@ content:
       type: string
     - name: chapter
       label: Chapter
-      description: Filled in with your chapter automatically. Only branch webmasters can change it.
+      description: Choose your own chapter. It decides which chapter page this appears on.
       required: true
       type: reference
       options:
